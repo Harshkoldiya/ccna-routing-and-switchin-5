@@ -1,0 +1,100 @@
+# CAMPUS OSPF MULTI-AREA CONFIGURATION – PROOF
+
+## 1. OSPF NEIGHBOURS BEFORE ROUTER FAILURE
+
+Router: ABR-A
+
+Command:
+show ip ospf neighbor
+
+[Paste actual output here]
+
+Expected neighbours:
+- CORE-R1 – 1.1.1.1 – FULL
+- ABR-B – 3.3.3.3 – FULL
+- LABA-R4 – 4.4.4.4 – FULL
+
+## 2. PING TEST BEFORE ROUTER FAILURE
+
+From LABA-PC:
+
+ping 192.168.1.10
+ping 192.168.3.10
+
+[Paste actual successful ping outputs here]
+
+## 3. CORE-R1 FAILURE
+
+CORE-R1 was powered OFF using the Physical tab in Packet Tracer.
+
+## 4. OSPF NEIGHBOURS DURING ROUTER FAILURE
+
+Router: ABR-A
+
+Command:
+show ip ospf neighbor
+
+[Paste actual output here]
+
+Expected remaining neighbours:
+- ABR-B – 3.3.3.3 – FULL
+- LABA-R4 – 4.4.4.4 – FULL
+
+CORE-R1 – 1.1.1.1 should no longer appear.
+
+## 5. PING TEST DURING ROUTER FAILURE
+
+From LABA-PC:
+
+ping 192.168.3.10
+
+[Paste actual successful ping output here]
+
+ping 192.168.1.10
+
+[Paste actual failed ping output here]
+
+Result:
+LABA-PC can communicate with LABB-PC through ABR-A and ABR-B. SERVER-PC is unreachable because CORE-R1 is powered off.
+
+## 6. CORE-R1 RECOVERY
+
+CORE-R1 was powered ON again using the Physical tab in Packet Tracer.
+
+## 7. OSPF NEIGHBOURS AFTER ROUTER RECOVERY
+
+Router: ABR-A
+
+Command:
+show ip ospf neighbor
+
+[Paste actual output here]
+
+Expected neighbours:
+- CORE-R1 – 1.1.1.1 – FULL
+- ABR-B – 3.3.3.3 – FULL
+- LABA-R4 – 4.4.4.4 – FULL
+
+## 8. PING TEST AFTER ROUTER RECOVERY
+
+From LABA-PC:
+
+ping 192.168.1.10
+
+[Paste actual successful ping output here]
+
+ping 192.168.3.10
+
+[Paste actual successful ping output here]
+
+## 9. CONCLUSION
+
+OSPF process 10 was configured across three areas: Area 0, Area 1 and Area 2.
+
+ABR-A connects Area 0 and Area 1. ABR-B connects Area 0 and Area 2.
+
+The three LAN-facing interfaces were configured as passive interfaces.
+
+When CORE-R1 failed, OSPF detected the failure and reconverged. LABA-PC continued communicating with LABB-PC through the ABR-A to ABR-B link, while SERVER-PC became unreachable.
+
+After CORE-R1 was powered on again, OSPF re-established its adjacency and SERVER-PC became reachable.
